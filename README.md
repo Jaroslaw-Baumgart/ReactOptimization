@@ -1,145 +1,67 @@
-# 🎯 Falling Triangles Animation
 
-An interactive **React + TypeScript** application that renders
-dynamically generated falling triangles.\
-This project was created as a **learning exercise** to explore and
-practice **React performance optimization** techniques.
+# React Optimization Playground
 
-------------------------------------------------------------------------
+A small React and TypeScript project built to experiment with animations, state updates, and rendering performance.
 
-## ✨ Key Features
+The application generates falling triangles with randomized properties. A control panel allows the user to adjust the spawn rate, pause or resume triangle generation, and clear the screen.
 
-✅ Dynamic triangle generation with random size, color, rotation, and
-speed\
-✅ Real-time control panel to adjust animation parameters\
-✅ Adjustable spawn rate (from 10 ms to 1000 ms)\
-✅ Play / Pause system for full animation control\
-✅ Smooth animations with gradient background\
-✅ Responsive design that works on all screen sizes\
-✅ Full type safety thanks to **TypeScript**
+The project serves as a learning playground rather than a finished application.
 
-------------------------------------------------------------------------
+## Features
 
-## 🛠️ Technologies Used
+- Generate triangles with random colors, sizes, rotations, and falling speeds.
+- Adjust the spawn interval between 10 and 1000 ms.
+- Pause and resume triangle generation.
+- Clear all triangles.
+- Display the current number of triangles.
+- Automatically remove triangles after they leave the viewport.
 
--   **React**
--   **TypeScript**
--   **Vite**
--   **CSS**
+## Tech Stack
 
-------------------------------------------------------------------------
+- React 19
+- TypeScript
+- Vite
+- CSS
 
-## 🧱 Project Structure
+## Implementation
 
-```
-├── node_modules/
-├── public/
-│   └── react.svg
-├── screenshots/
-│   └── main.jpg  
-├── src/
-│   ├── components/
-│   │   ├── ControlPanel.tsx
-│   │   ├── FallingTriangles.tsx
-│   │   ├── styles.css
-│   │   ├── Triangle.tsx
-│   │   └── types.ts
-│   ├── hooks/
-│   │   ├── useTriangleAnimation.ts
-│   │   └── useTriangleGenerator.ts
-│   ├── utils/
-│   │   └── triangleUtils.ts
-│   ├── App.css
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── vite-env.d.ts
-├── .gitignore
-├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts
-```
+The application separates triangle generation, animation, and UI controls into individual components and custom hooks.
 
-------------------------------------------------------------------------
+- `useTriangleGenerator` manages triangle creation and the spawn interval.
+- `useTriangleAnimation` updates triangle positions using `requestAnimationFrame`.
+- `FallingTriangles` connects the animation logic with React state and renders the triangles.
+- `ControlPanel` manages user interactions.
+- `triangleUtils` contains helper functions for generating randomized triangle properties.
 
-## 🚀 How to Run Locally
+The animation currently updates triangle positions through React state on each animation frame. This makes the project useful for exploring rendering overhead and testing alternative approaches.
 
-1.  **Clone the repository**
-
-``` bash
-git clone https://github.com/Jaroslaw-Baumgart/ReactOptimization
-cd falling-triangles
-```
-
-2.  **Install dependencies**
-
-``` bash
-npm install
-```
-
-3.  **Start the development server**
-
-``` bash
-npm run dev
-```
-
-4.  **Open in your browser**
-
-```
-http://localhost:5173
-```
-    
-
-------------------------------------------------------------------------
-
-## 📸 Screenshots
+## Screenshot
 
 ![Falling Triangles](screenshots/main.jpg)
 
-------------------------------------------------------------------------
+## Running Locally
 
-## 🔍 Learning Objectives
+Clone the repository and install the dependencies:
 
-This project was created as a playground for React performance tuning and animation techniques:
+```bash
+git clone https://github.com/Jaroslaw-Baumgart/ReactOptimization.git
+cd ReactOptimization
+npm install
+npm run dev
+```
 
-* **High-volume Rendering**
-* **Dynamic Props & Styling** 
-* **Optimized State Updates**
-* **Custom Hooks for Animation**
-* **Resource Cleanup**
-* **Interactive Controls**
+Open the local URL displayed by Vite.
 
+## Project Status
 
-------------------------------------------------------------------------
+This is an experimental learning project. The current implementation works, but it has not been benchmarked or systematically optimized.
 
-## ✅ TODO
+Possible future improvements include:
 
--   [ ] Add unit tests for custom hooks\
--   [ ] Add option to change triangle shapes (e.g. squares, circles)\
--   [ ] Export animations as GIF or video\
--   [ ] Dark/Light theme toggle
+- Measure rendering performance with React DevTools Profiler.
+- Compare React state updates with `useRef` and direct DOM updates.
+- Investigate unnecessary component renders.
+- Improve animation timing and frame-rate consistency.
+- Add tests for custom hooks and utility functions.
 
-------------------------------------------------------------------------
-
-## 👨‍💻 Author
-
-Created by **Jarosław Baumgart**
-
-------------------------------------------------------------------------
-
-## 📜 License
-
-Released under the **MIT License**
-
-------------------------------------------------------------------------
-
-## 📬 Contact
-
--   **GitHub:**
-    [Jaroslaw-Baumgart](https://github.com/Jaroslaw-Baumgart)
--   **Email:** <jaroslawbaumgart@gmail.com>
+Further development is not currently scheduled.
